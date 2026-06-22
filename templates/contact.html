@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Adventure Travels{% endblock %}
+
+{% block content %}
+
+<section style="
+  background:linear-gradient(135deg,#0f172a,#1e3a5f);
+  padding:160px 40px 100px;
+  text-align:center;
+  color:white;
+">
+  <span class="section-tag" style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);">
+    Contact
+  </span>
+  <h1 style="font-size:clamp(30px,5vw,54px);font-weight:800;margin:16px 0 16px;">
+    Get In Touch
+  </h1>
+  <p style="font-size:17px;opacity:0.8;max-width:500px;margin:0 auto;">
+    Have a question or want to plan a custom trip? We're here to help.
+  </p>
+</section>
+
+<section style="padding:80px 40px;background:#f8fafc;">
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+    max-width:1000px;
+    margin:0 auto 60px;
+  ">
+    <div style="background:white;border-radius:18px;padding:36px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);border:1px solid #f1f5f9;">
+      <div style="font-size:40px;margin-bottom:16px;">📞</div>
+      <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:10px;">Call Us</h3>
+      <p style="color:#2563eb;font-size:16px;font-weight:600;">+91 9999999999</p>
+      <p style="color:#64748b;font-size:13px;margin-top:6px;">Mon–Sat, 9am to 8pm IST</p>
+    </div>
+
+    <div style="background:white;border-radius:18px;padding:36px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);border:1px solid #f1f5f9;">
+      <div style="font-size:40px;margin-bottom:16px;">✉️</div>
+      <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:10px;">Email Us</h3>
+      <p style="color:#2563eb;font-size:16px;font-weight:600;">info@adventuretravels.com</p>
+      <p style="color:#64748b;font-size:13px;margin-top:6px;">We reply within 24 hours</p>
+    </div>
+
+    <div style="background:white;border-radius:18px;padding:36px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);border:1px solid #f1f5f9;">
+      <div style="font-size:40px;margin-bottom:16px;">📍</div>
+      <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:10px;">Visit Us</h3>
+      <p style="color:#2563eb;font-size:16px;font-weight:600;">Jaipur, Rajasthan</p>
+      <p style="color:#64748b;font-size:13px;margin-top:6px;">India — 302001</p>
+    </div>
+
+    <div style="background:white;border-radius:18px;padding:36px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);border:1px solid #f1f5f9;">
+      <div style="font-size:40px;margin-bottom:16px;">💬</div>
+      <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:10px;">WhatsApp</h3>
+      <a href="https://wa.me/919999999999">
+        <p style="color:#2563eb;font-size:16px;font-weight:600;">Chat With Us</p>
+      </a>
+      <p style="color:#64748b;font-size:13px;margin-top:6px;">Quick replies on WhatsApp</p>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="form-wrap" style="margin-top:0;">
+    <h2>Send Us a Message</h2>
+    <form action="/contact-message" method="POST">
+      <input type="text" name="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject">
+      <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

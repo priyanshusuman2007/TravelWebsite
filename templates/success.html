@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+<section style="padding:160px 20px 80px;background:#f8fafc;text-align:center;">
+  <div style="
+    max-width:520px;
+    margin:0 auto;
+    background:white;
+    border-radius:22px;
+    padding:55px 40px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+    border:1px solid #f1f5f9;
+  ">
+    <div style="font-size:65px;margin-bottom:20px;">🎉</div>
+    <h1 style="font-size:30px;font-weight:800;color:#0f172a;margin-bottom:12px;">
+      Booking Confirmed!
+    </h1>
+    <p style="color:#475569;font-size:16px;line-height:1.8;margin-bottom:10px;">
+      Thank you <strong>{{ name }}</strong>! Your booking has been received.
+    </p>
+    <p style="color:#475569;font-size:15px;line-height:1.8;margin-bottom:32px;">
+      Our team will contact you within <strong>24 hours</strong> to confirm your trip details and next steps.
+    </p>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px;margin-bottom:28px;">
+      <p style="color:#166534;font-size:14px;font-weight:500;">
+        📞 For urgent queries call us at <strong>+91 9999999999</strong>
+      </p>
+    </div>
+    <a href="/">
+      <button class="book-btn" style="max-width:230px;padding:14px;font-size:15px;">
+        Back To Home
+      </button>
+    </a>
+  </div>
+</section>
+{% endblock %}

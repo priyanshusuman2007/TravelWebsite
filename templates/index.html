@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Adventure Travels - Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/travel.mp4') }}" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✈ Trusted by 10,000+ Travelers</div>
+    <h1>Discover <span>Amazing</span><br>Places With Us</h1>
+    <p>Luxury experiences, expert guides and unforgettable memories — all at the best prices.</p>
+    <div class="hero-buttons">
+      <a href="/tours"><button class="btn-primary">Explore Tours</button></a>
+      <a href="/contact"><button class="btn-secondary">Contact Us</button></a>
+    </div>
+  </div>
+</section>
+
+<section class="search-box">
+  <h2>Find Your Dream Tour</h2>
+  <p>Search from our handpicked collection of world-class destinations</p>
+  <form action="/search" method="POST">
+    <div class="search-container">
+      <input type="text" name="destination" placeholder="Try Dubai, Japan, Switzerland..." required>
+      <button type="submit">Search</button>
+    </div>
+  </form>
+</section>
+
+<section class="featured">
+  <div class="section-header">
+    <span class="section-tag">Featured</span>
+    <h2>Our Most Popular Tours</h2>
+    <p>Handpicked experiences loved by thousands of travelers</p>
+  </div>
+  <div class="cards">
+    {% for tour in tours %}
+    <div class="card">
+      <a href="/tour/{{ tour.id }}">
+        <img src="{{ url_for('static', filename='uploads/' + tour.image) }}" alt="{{ tour.name }}">
+      </a>
+      <div class="card-body">
+        <span class="card-tag">{{ tour.location }}</span>
+        <h3>{{ tour.name }}</h3>
+        <p>📅 {{ tour.days }}</p>
+        <div class="card-price">{{ tour.price }}</div>
+        <a href="/tour/{{ tour.id }}"><button class="book-btn">View Details</button></a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-box"><h2>10,000+</h2><p>Happy Travelers</p></div>
+  <div class="stat-box"><h2>50+</h2><p>Destinations</p></div>
+  <div class="stat-box"><h2>15+</h2><p>Years Experience</p></div>
+  <div class="stat-box"><h2>4.9★</h2><p>Customer Rating</p></div>
+</section>
+
+<section class="destinations">
+  <div class="section-header">
+    <span class="section-tag">Destinations</span>
+    <h2>Popular Destinations</h2>
+    <p>Explore the world's most breathtaking locations</p>
+  </div>
+  <div class="destination-grid">
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/dubai.jpg') }}" alt="Dubai">
+      <h3>Dubai</h3>
+    </div>
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/japan.jpg') }}" alt="Japan">
+      <h3>Japan</h3>
+    </div>
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/switzerland.jpg') }}" alt="Switzerland">
+      <h3>Switzerland</h3>
+    </div>
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/dubai.jpg') }}" alt="Bali">
+      <h3>Bali</h3>
+    </div>
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/japan.jpg') }}" alt="Maldives">
+      <h3>Maldives</h3>
+    </div>
+    <div class="destination-card">
+      <img src="{{ url_for('static', filename='images/switzerland.jpg') }}" alt="Paris">
+      <h3>Paris</h3>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="section-header">
+    <span class="section-tag">Reviews</span>
+    <h2>What Our Travelers Say</h2>
+    <p>Real experiences from real people</p>
+  </div>
+  <div class="review-container">
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p>Amazing experience in Dubai. Everything was perfectly organized from start to finish.</p>
+      <h4>— Rahul Sharma, Mumbai</h4>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p>Best trip of my life. The support team was always available and extremely helpful.</p>
+      <h4>— Priya Singh, Delhi</h4>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p>Professional guides, luxury hotels, and breathtaking views. Worth every rupee.</p>
+      <h4>— Amit Patel, Ahmedabad</h4>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h2>Get Exclusive Travel Deals</h2>
+  <p>Subscribe and receive special discounts and travel tips straight to your inbox</p>
+  <form action="/subscribe" method="POST">
+    <input type="email" name="email" placeholder="Enter your email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="admin-nav">
+  <a href="/admin" class="active">Bookings</a>
+  <a href="/manage-tours">Manage Tours</a>
+  <a href="/admin/messages">Messages</a>
+  <a href="/add-tour">Add Tour</a>
+  <a href="/logout">Logout</a>
+</div>
+
+  <div class="admin-stats">
+    <div class="admin-stat">
+      <h3>{{ bookings|length }}</h3>
+      <p>Total Bookings</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:20px;margin-bottom:16px;color:#0f172a;">All Bookings</h2>
+
+  {% if bookings %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Destination</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td data-label="ID">{{ booking.id }}</td>
+        <td data-label="Name">{{ booking.name }}</td>
+        <td data-label="Email">{{ booking.email }}</td>
+        <td data-label="Phone">{{ booking.phone }}</td>
+        <td data-label="Destination">{{ booking.destination }}</td>
+        <td data-label="Action">
+          <a class="delete-btn" href="/delete/{{ booking.id }}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#64748b;padding:30px 0;">No bookings yet.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

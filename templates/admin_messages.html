@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Messages — Admin{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="admin-nav">
+    <a href="/admin">Bookings</a>
+    <a href="/manage-tours">Manage Tours</a>
+    <a href="/admin/messages" class="active">Messages</a>
+    <a href="/add-tour">Add Tour</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <div class="admin-stats">
+    <div class="admin-stat">
+      <h3>{{ messages|length }}</h3>
+      <p>Total Messages</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:20px;margin-bottom:16px;color:#0f172a;">Contact Form Messages</h2>
+
+  {% if messages %}
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    {% for msg in messages %}
+    <div style="
+      background:white;
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 2px 12px rgba(0,0,0,0.05);
+      border:1px solid #f1f5f9;
+    ">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <p style="font-weight:700;font-size:16px;color:#0f172a;">{{ msg.Name }}</p>
+          <p style="color:#2563eb;font-size:14px;">{{ msg.Email }}</p>
+        </div>
+        <div style="background:#eff6ff;border-radius:10px;padding:8px 16px;text-align:right;">
+          <p style="font-size:13px;font-weight:600;color:#1d4ed8;">{{ msg.Subject or 'No Subject' }}</p>
+        </div>
+      </div>
+      <p style="color:#475569;font-size:15px;line-height:1.7;background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #f1f5f9;">
+        {{ msg.Message }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="color:#64748b;padding:30px 0;">No messages yet.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

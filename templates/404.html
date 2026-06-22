@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<section style="padding:160px 20px 80px;text-align:center;background:#f8fafc;min-height:80vh;">
+  <div style="max-width:500px;margin:0 auto;">
+    <div style="font-size:100px;font-weight:800;color:#e2e8f0;line-height:1;">404</div>
+    <h1 style="font-size:28px;font-weight:700;color:#0f172a;margin:10px 0 14px;">
+      Page Not Found
+    </h1>
+    <p style="color:#64748b;font-size:16px;line-height:1.7;margin-bottom:32px;">
+      The page you're looking for doesn't exist or has been moved.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="/"><button class="btn-primary">Go Home</button></a>
+      <a href="/tours"><button class="btn-secondary" style="color:#0f172a;border-color:#e2e8f0;">View Tours</button></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

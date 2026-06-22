@@ -1,0 +1,8 @@
+travel.db
+subscribers.csv
+messages.csv
+bookings.csv
+static/uploads/
+__pycache__/
+*.pyc
+.env

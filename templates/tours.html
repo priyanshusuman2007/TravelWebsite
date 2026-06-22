@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Our Tours — Adventure Travels{% endblock %}
+
+{% block content %}
+
+<section style="padding:110px 40px 80px;background:#f8fafc;">
+  <div class="section-header">
+    <span class="section-tag">All Tours</span>
+    <h2>Explore Our Tours</h2>
+    <p>Find the perfect trip tailored to your dream destination</p>
+  </div>
+
+  <div class="cards">
+    {% for tour in tours %}
+    <div class="card">
+      <a href="/tour/{{ tour.id }}">
+        <img src="{{ url_for('static', filename='uploads/' + tour.image) }}" alt="{{ tour.name }}">
+      </a>
+      <div class="card-body">
+        <span class="card-tag">{{ tour.location }}</span>
+        <h3>{{ tour.name }}</h3>
+        <p>📅 {{ tour.days }}</p>
+        <div class="card-price">{{ tour.price }}</div>
+        <a href="/tour/{{ tour.id }}">
+          <button class="book-btn">View Details</button>
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if not tours %}
+    <div style="text-align:center;padding:60px 20px;color:#64748b;">
+      <p style="font-size:18px;">No tours available yet. Check back soon!</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

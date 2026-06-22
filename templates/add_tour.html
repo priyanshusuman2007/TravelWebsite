@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Add New Tour{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+
+  <h1>Add New Tour</h1>
+
+  <div class="admin-nav">
+    <a href="/admin">Bookings</a>
+    <a href="/manage-tours">Manage Tours</a>
+    <a href="/admin/messages">Messages</a>
+    <a href="/add-tour" class="active">Add Tour</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <div class="form-wrap" style="margin-top:0;">
+    <form method="POST" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Tour Name" required>
+      <input type="text" name="days" placeholder="Duration (e.g. 5 Days)" required>
+      <input type="text" name="price" placeholder="Price (e.g. ₹49,999)" required>
+      <input type="text" name="location" placeholder="Location / Country" required>
+      <textarea name="description" rows="4" placeholder="Tour description..." required></textarea>
+      <input type="text" name="highlights" placeholder="Highlights, comma separated (e.g. Desert Safari, Burj Khalifa, 5-star Hotel)" required>
+      <input type="file" name="image" accept=".jpg,.jpeg,.png" required>
+      <button type="submit">Add Tour</button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Adventure Travels{% endblock %}</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC3SURBVFhH7ZZBCoMwEEX7bqI3UHThxl1P4UIoehAJuPMCblS8gZ7Di1RFJJiZzExSiA8CgWT+Jwkz4AghpAzSWb+VoqqAHkDyJQzmQAPMgbc5wIDAA60tq8bBTAf0AFQC8EDKGnYAtEAFQC8MB9IAJQB9ICXQAq4B+oCJqAN0AHABqAN0APCBqcB9AAXwAdgA5ADgAXABiAHAAlADYAOQAYABiAHIAcADkAGAA4gByAHAA5ABgAOIAcgBwA0QB8gAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Adventure Travels</div>
+
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">☰</label>
+
+  <div class="menu">
+    <a href="/">Home</a>
+    <a href="/tours">Tours</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div>
+      <h3>Adventure Travels</h3>
+      <p>Making unforgettable journeys since 2026.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="/">Home</a></p>
+      <p><a href="/tours">Tours</a></p>
+      <p><a href="/about">About</a></p>
+      <a href="/contact">Contact</a>
+{% if session.get('logged_in') %}
+<a href="/admin">Admin</a>
+<a href="/logout">Logout</a>
+{% else %}
+<a href="/login">Login</a>
+{% endif %}
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>+91 9999999999</p>
+      <p>info@adventuretravels.com</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Adventure Travels</p>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-btn">💬</a>
+
+</body>
+</html>

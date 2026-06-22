@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="form-wrap" style="max-width:400px;">
+  <h2 style="margin-bottom:10px;text-align:center;">Admin Login</h2>
+
+  {% if error %}
+  <p style="color:#dc2626;text-align:center;margin-bottom:10px;">{{ error }}</p>
+  {% endif %}
+
+  <form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

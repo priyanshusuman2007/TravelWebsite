@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+<section style="padding:160px 20px 80px;text-align:center;background:#f8fafc;min-height:80vh;">
+  <div style="max-width:500px;margin:0 auto;">
+    <div style="font-size:100px;font-weight:800;color:#fee2e2;line-height:1;">500</div>
+    <h1 style="font-size:28px;font-weight:700;color:#0f172a;margin:10px 0 14px;">
+      Something Went Wrong
+    </h1>
+    <p style="color:#64748b;font-size:16px;line-height:1.7;margin-bottom:32px;">
+      We're experiencing a technical issue. Please try again in a moment.
+    </p>
+    <a href="/"><button class="btn-primary">Go Home</button></a>
+  </div>
+</section>
+{% endblock %}

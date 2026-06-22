@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Book Your Tour{% endblock %}
+
+{% block content %}
+<section style="padding:110px 20px 60px;background:#f8fafc;">
+  <div style="max-width:1100px;margin:0 auto;display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+
+    <!-- FORM -->
+    <div class="form-wrap" style="flex:1;min-width:280px;margin:0;">
+      <h2>Book Your Tour</h2>
+      <p style="color:#64748b;font-size:14px;margin-bottom:20px;">
+        Fill in your details and we'll confirm your booking within 24 hours.
+      </p>
+      <form method="POST">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <select name="destination" required>
+          <option value="" disabled selected>Select Your Tour</option>
+          {% for tour in tours %}
+          <option value="{{ tour.name }}"
+            {% if request.args.get('destination') == tour.name %}selected{% endif %}>
+            {{ tour.name }} — {{ tour.price }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+
+    <!-- INFO PANEL -->
+    <div style="flex:1;min-width:260px;padding-top:10px;">
+      <div style="background:white;border-radius:18px;padding:32px;box-shadow:0 4px 18px rgba(0,0,0,0.06);border:1px solid #f1f5f9;margin-bottom:20px;">
+        <h3 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:20px;">Why Book With Us</h3>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:22px;">✅</span>
+            <div>
+              <p style="font-weight:600;color:#0f172a;font-size:14px;">Free Cancellation</p>
+              <p style="color:#64748b;font-size:13px;">Cancel up to 48 hours before departure.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:22px;">🔒</span>
+            <div>
+              <p style="font-weight:600;color:#0f172a;font-size:14px;">Secure Booking</p>
+              <p style="color:#64748b;font-size:13px;">Your personal data is always safe with us.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:22px;">📞</span>
+            <div>
+              <p style="font-weight:600;color:#0f172a;font-size:14px;">24/7 Support</p>
+              <p style="color:#64748b;font-size:13px;">Our team is always available to help you.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:22px;">💰</span>
+            <div>
+              <p style="font-weight:600;color:#0f172a;font-size:14px;">Best Price Guaranteed</p>
+              <p style="color:#64748b;font-size:13px;">No hidden fees. What you see is what you pay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#eff6ff;border-radius:18px;padding:28px;border:1px solid #bfdbfe;">
+        <h3 style="font-size:16px;font-weight:700;color:#1d4ed8;margin-bottom:10px;">Need Help Choosing?</h3>
+        <p style="color:#1e40af;font-size:14px;line-height:1.7;margin-bottom:16px;">
+          Not sure which tour is right for you? Call us or WhatsApp us and we'll help you pick the perfect one.
+        </p>
+        <a href="https://wa.me/919999999999">
+          <button class="book-btn" style="background:#25D366;">💬 WhatsApp Us</button>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

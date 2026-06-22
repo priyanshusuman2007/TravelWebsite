@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ tour.name }}{% endblock %}
+
+{% block content %}
+<div class="tour-detail-wrap">
+
+  <div class="tour-detail-img">
+    <img src="{{ url_for('static', filename='uploads/' + tour.image) }}" alt="{{ tour.name }}">
+  </div>
+
+  <div class="tour-meta">
+    <span class="tour-badge">📍 {{ tour.location }}</span>
+    <span class="tour-badge">📅 {{ tour.days }}</span>
+  </div>
+
+  <h1>{{ tour.name }}</h1>
+  <div class="tour-price">{{ tour.price }} <span style="font-size:16px;color:#64748b;font-weight:400;">per person</span></div>
+
+  <div class="tour-section">
+    <h3>About This Tour</h3>
+    <p>{{ tour.description }}</p>
+  </div>
+
+  <div class="tour-section">
+    <h3>Tour Highlights</h3>
+    <ul class="tour-highlights">
+      {% for item in tour.highlights.split(',') %}
+      <li>{{ item.strip() }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;">
+    <a href="/booking?destination={{ tour.name }}">
+      <button class="book-btn" style="max-width:280px;padding:16px;font-size:16px;">
+        Book This Tour
+      </button>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

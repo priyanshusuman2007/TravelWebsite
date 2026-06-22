@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Manage Tours{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+
+  <h1>Manage Tours</h1>
+
+  <div class="admin-nav">
+  <a href="/admin">Bookings</a>
+  <a href="/manage-tours" class="active">Manage Tours</a>
+  <a href="/admin/messages">Messages</a>
+  <a href="/add-tour">Add Tour</a>
+  <a href="/logout">Logout</a>
+</div>
+
+  <div style="margin-bottom:20px;">
+    <a href="/add-tour">
+      <button class="book-btn" style="width:auto;padding:12px 24px;">+ Add New Tour</button>
+    </a>
+  </div>
+
+  {% if tours %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Days</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tour in tours %}
+      <tr>
+        <td data-label="ID">{{ tour.id }}</td>
+        <td data-label="Name">{{ tour.name }}</td>
+        <td data-label="Location">{{ tour.location }}</td>
+        <td data-label="Days">{{ tour.days }}</td>
+        <td data-label="Price">{{ tour.price }}</td>
+        <td data-label="Action">
+          <a class="edit-btn" href="/edit-tour/{{ tour.id }}">Edit</a>
+          <a class="delete-btn" href="/delete-tour/{{ tour.id }}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#64748b;padding:30px 0;">No tours added yet. <a href="/add-tour" style="color:#2563eb;">Add your first tour</a></p>
+  {% endif %}
+
+</div>
+{% endblock %}
